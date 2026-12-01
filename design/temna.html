@@ -1,0 +1,44 @@
+<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--ink:#eef1f6;--muted:#8b93a3;--accent:#7cf2c4;--card:#171b22}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:"Space Grotesk",sans-serif;font-size:24px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:32px;list-style:none;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--accent);color:#0e1116;padding:12px 22px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid #3a4150}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:64px 0 96px}
+.tag{display:inline-block;background:#1f2a2a;color:var(--accent);font-weight:600;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:60px;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
+.hero p{color:var(--muted);font-size:18px;max-width:460px;margin-bottom:32px}
+.cta{display:flex;gap:12px}
+.art{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#2a3cff,#7a4dff 50%,#7cf2c4);position:relative;overflow:hidden}
+.art::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:#ffffff22;top:12%;left:15%}
+.art::after{content:"";position:absolute;inset:auto 24px 24px 24px;height:84px;border-radius:18px;background:#0e1116e6}
+.stats{display:flex;gap:40px;margin-top:40px}
+.stats b{font-family:"Space Grotesk",sans-serif;font-size:28px;display:block}
+.stats small{color:var(--muted)}
+section h2{font-family:"Space Grotesk",sans-serif;font-size:36px;margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:96px}
+.card{background:var(--card);border-radius:20px;padding:28px}
+.ic{width:44px;height:44px;border-radius:12px;background:#1f2a2a;margin-bottom:20px;display:grid;place-items:center;color:var(--accent);font-weight:700}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+footer{border-top:1px solid #232833;padding:28px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+@media(max-width:700px){nav ul{display:none}.hero{grid-template-columns:1fr;padding:24px 0 56px;gap:32px}h1{font-size:40px}.cards{grid-template-columns:1fr}.stats{gap:24px}footer{flex-direction:column;gap:8px}}
+</style></head><body><div class="wrap">
+<nav><div class="logo">studio<span>.</span></div><ul><li>Storitve</li><li>Projekti</li><li>O nas</li><li>Kontakt</li></ul><a class="btn" href="#">Začni</a></nav>
+<div class="hero"><div><span class="tag">Novo · 2026</span><h1>Preprosto. Lepo. Tvoje.</h1><p>Ustvarjamo čiste spletne strani, ki ljudem pomagajo hitro najti to, kar iščejo.</p><div class="cta"><a class="btn" href="#">Poglej ponudbo</a><a class="btn alt" href="#">Več o nas</a></div>
+<div class="stats"><div><b>120+</b><small>projektov</small></div><div><b>98%</b><small>zadovoljnih</small></div><div><b>8 let</b><small>izkušenj</small></div></div></div>
+<div class="art"></div></div>
+<section><h2>Kaj delamo</h2><div class="cards">
+<div class="card"><div class="ic">01</div><h3>Oblikovanje</h3><p>Jasna vizualna podoba, ki deluje na vseh napravah.</p></div>
+<div class="card"><div class="ic">02</div><h3>Razvoj</h3><p>Hitre, varne in enostavne strani za urejanje.</p></div>
+<div class="card"><div class="ic">03</div><h3>Podpora</h3><p>Ob vas tudi po objavi — posodobitve in nasveti.</p></div>
+</div></section>
+<footer><span>© 2026 studio.</span><span>hello@studio.si · Ljubljana</span></footer>
+</div></body></html>
