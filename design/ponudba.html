@@ -1,0 +1,68 @@
+<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f0;--ink:#2b2118;--muted:#7a6a5a;--accent:#d98e2b;--green:#4f6b4a;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{background:var(--green);color:#f3eee2;text-align:center;font-size:13px;padding:8px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-family:"DM Serif Display",serif;font-size:28px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:32px;list-style:none;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid #d8cbb8}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:48px 0 88px}
+h1{font-family:"DM Serif Display",serif;font-size:66px;line-height:1.02;margin-bottom:20px;font-weight:400}
+h1 em{color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:440px;margin-bottom:28px}
+.cta{display:flex;gap:12px}
+.hours{margin-top:36px;display:flex;gap:14px;align-items:center;color:var(--muted);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:#5bb06a;box-shadow:0 0 0 4px #5bb06a33}
+.art{aspect-ratio:1;border-radius:50% 50% 24px 24px;background:radial-gradient(circle at 50% 55%,#f2c27a 0 30%,#d98e2b 31% 34%,#f6e3c4 35% 100%);position:relative}
+.art::after{content:"Sveže vsak dan od 6:00";position:absolute;left:-20px;bottom:40px;background:#fff;padding:14px 18px;border-radius:14px;font-weight:600;font-size:14px;box-shadow:0 10px 30px #2b211814}
+h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:40px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-bottom:88px}
+.item{background:var(--card);border-radius:18px;padding:16px}
+.img{aspect-ratio:1;border-radius:12px;margin-bottom:14px}
+.i1{background:radial-gradient(ellipse at 50% 60%,#c98a3e 0 40%,#f3e3c8 41%)}
+.i2{background:radial-gradient(circle at 50% 50%,#e8b86a 0 28%,#a8622a 29% 36%,#f3e3c8 37%)}
+.i3{background:linear-gradient(135deg,#f3e3c8 30%,#8a5a34 30% 70%,#f3e3c8 70%)}
+.i4{background:radial-gradient(circle at 50% 50%,#7a3b2a 0 30%,#f2d0d0 31%)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.item h3{font-size:16px}
+.price{color:var(--accent);font-weight:600}
+.item p{color:var(--muted);font-size:13px;margin-top:4px}
+.band{background:var(--green);color:#f3eee2;border-radius:24px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:72px}
+.band h2{color:#fff}
+.band p{opacity:.8}
+footer{border-top:1px solid #e8dcc9;padding:28px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between}
+@media(max-width:700px){nav ul{display:none}.hero{grid-template-columns:1fr;padding:16px 0 56px;gap:32px}h1{font-size:44px}.menu{grid-template-columns:1fr 1fr}.band{flex-direction:column;align-items:flex-start;padding:32px}.art::after{left:12px}footer{flex-direction:column;gap:8px}}
+.ph{padding:40px 0 32px}.ph h1{font-size:56px}
+.tabs{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:999px;border:1.5px solid #e2d4bf;font-size:14px;font-weight:500;color:var(--muted)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu{grid-template-columns:repeat(4,1fr)}
+.add{margin-top:12px;width:100%;text-align:center;background:#f6ecdc;color:var(--ink);padding:9px;border-radius:9px;font-weight:600;font-size:14px}
+.badge{position:absolute;margin:10px;background:var(--green);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px}
+.item{position:relative}
+.i5{background:radial-gradient(ellipse at 50% 50%,#b57a3c 0 35%,#f3e3c8 36%)}
+.i6{background:repeating-linear-gradient(90deg,#d9a35a 0 22px,#f3e3c8 22px 30px)}
+.i7{background:radial-gradient(circle at 35% 50%,#e3b26a 0 20%,transparent 21%),radial-gradient(circle at 65% 50%,#e3b26a 0 20%,#f3e3c8 21%)}
+.i8{background:linear-gradient(#f3e3c8 35%,#6b3a26 35% 50%,#f6d9b0 50% 65%,#6b3a26 65% 80%,#f3e3c8 80%)}
+@media(max-width:700px){.menu{grid-template-columns:1fr 1fr}.ph h1{font-size:40px}}
+</style></head><body><div class="top">Brezplačna dostava nad 20 € · naroči do 18:00 za jutri</div><div class="wrap">
+<nav><div class="logo">Zrno<span>.</span></div><ul><li>Ponudba</li><li>Torte po naročilu</li><li>O nas</li><li>Lokacije</li></ul><a class="btn" href="#">Naroči</a></nav>
+<div class="ph"><h1>Naša ponudba</h1><p class="sub">Vse pečemo sami, vsak dan. Naroči do 18:00 in prevzemi naslednje jutro.</p>
+<div class="tabs"><span class="tab on">Vse</span><span class="tab">Kruh</span><span class="tab">Pecivo</span><span class="tab">Sladice</span><span class="tab">Brez glutena</span></div></div>
+<div class="menu">
+<div class="item"><span class="badge">Najbolj priljubljen</span><div class="img i1"></div><div class="row"><h3>Kmečki hlebec</h3><span class="price">4,20 €</span></div><p>Naravni kvas, 800 g</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i5"></div><div class="row"><h3>Ržen kruh</h3><span class="price">3,90 €</span></div><p>100 % rž, 600 g</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i6"></div><div class="row"><h3>Bageta</h3><span class="price">1,90 €</span></div><p>Hrustljava skorja</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i2"></div><div class="row"><h3>Rogljiček</h3><span class="price">1,80 €</span></div><p>Francosko maslo</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i7"></div><div class="row"><h3>Žemlje (4 kos)</h3><span class="price">2,40 €</span></div><p>Mehke, z mlekom</p><div class="add">+ V košarico</div></div>
+<div class="item"><span class="badge">Novo</span><div class="img i3"></div><div class="row"><h3>Orehova potica</h3><span class="price">12,50 €</span></div><p>Po babičinem receptu</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i8"></div><div class="row"><h3>Kremšnita</h3><span class="price">3,20 €</span></div><p>Vanilijeva krema</p><div class="add">+ V košarico</div></div>
+<div class="item"><div class="img i4"></div><div class="row"><h3>Malinov kolač</h3><span class="price">3,40 €</span></div><p>Sezonsko sadje</p><div class="add">+ V košarico</div></div>
+</div><footer><span>© 2026 Pekarna Zrno</span><span>Glavna ulica 12 · 01 234 56 78</span></footer></div></body></html>
