@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moja Stran</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #ffffff; color: #222; }
+  header { display: flex; justify-content: space-between; align-items: center;
+           padding: 20px 40px; border-bottom: 1px solid #ddd; }
+  .logo { font-weight: bold; font-size: 22px; }
+  nav a { margin-left: 24px; color: #222; text-decoration: none; }
+  .hero { text-align: center; padding: 80px 20px; background: #f2f4f8; }
+  .hero h1 { font-size: 40px; margin-bottom: 12px; }
+  .hero p { color: #555; margin-bottom: 24px; }
+  .gumb { background: #3b5bdb; color: #fff; padding: 12px 28px; border-radius: 8px;
+          text-decoration: none; display: inline-block; }
+  .kartice { display: flex; gap: 20px; padding: 60px 40px; flex-wrap: wrap; }
+  .kartica { flex: 1; min-width: 200px; border: 1px solid #ddd; border-radius: 8px; padding: 24px; }
+  .kartica h3 { margin-bottom: 8px; }
+  footer { text-align: center; padding: 20px; background: #222; color: #fff; }
+  @media (max-width: 600px) { header { padding: 16px; flex-direction: column; gap: 10px; }
+    nav a { margin: 0 10px; } .kartice { padding: 30px 16px; } .hero h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">MojaStran</div>
+    <nav><a href="#">Domov</a><a href="#">O nas</a><a href="#">Kontakt</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Pozdravljeni!</h1>
+    <p>To je moja prva preprosta spletna stran.</p>
+    <a class="gumb" href="#">Več o nas</a>
+  </section>
+
+  <section class="kartice">
+    <div class="kartica"><h3>Storitev 1</h3><p>Kratek opis prve storitve.</p></div>
+    <div class="kartica"><h3>Storitev 2</h3><p>Kratek opis druge storitve.</p></div>
+    <div class="kartica"><h3>Storitev 3</h3><p>Kratek opis tretje storitve.</p></div>
+  </section>
+
+  <footer>© 2026 MojaStran</footer>
+</body>
+</html>
