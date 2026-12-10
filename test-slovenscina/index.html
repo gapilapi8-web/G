@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaja: oblikoslovje in skladnja</title>
+<meta name="claude:search" content="Interaktivni vadbeni test iz slovenščine za oblikoslovje in skladnjo: sklanjanje samostalnikov, spol in število, stopnjevanje pridevnikov, glagolske lastnosti, nedoločnik, stavčni členi in odvisniki. Učenec rešuje na papirju podobnem listu in s klikom preveri odgovore, ki se popravijo z rdečim pisalom, skupaj s točkami in oceno.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, practical school exam sheet — clear and encouraging.
+   IDEA: the printed test paper itself, corrected with a teacher's red pen.
+   PICTURE: the sheet with its header score table, which fills in red after checking.
+   COLOUR and TYPE: white paper on deep ink-blue desk, blue pen answers, red correction ink; Source Serif headings, Source Sans body, Caveat for the red marks.
+   LAYOUT: one centred sheet, tasks in reading order, sticky check bar at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#22304d,#0f1626);--paper:light-dark(#ffffff,#1b2232);--ink:light-dark(#16181d,#e7e9ee);--mut:light-dark(#5b6170,#9aa2b4);--line:light-dark(#c9ccd4,#3a4357);--pen:light-dark(#1d3fb0,#8fb0ff);--red:light-dark(#d0262f,#ff6b6b);--ok:light-dark(#d0262f,#ff6b6b);--soft:light-dark(#f4f5f8,#232b3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.sheet{max-width:860px;margin:clamp(12px,4vw,48px) auto 120px;background:var(--paper);padding:clamp(20px,5vw,56px);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h1{font:700 clamp(26px,4vw,36px)/1.1 "Source Serif 4",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);margin:0 0 22px}
+table{border-collapse:collapse;width:100%}
+.head td,.head th{border:1px solid var(--ink);padding:8px 10px;text-align:center;font-size:15px}
+.head th{font-weight:600}
+.head td{height:54px;font:700 30px/1 Caveat,cursive;color:var(--red)}
+.scale{margin:12px 0 8px}.scale td{border:1px solid var(--line);padding:5px 6px;font-size:14px;text-align:center}
+.scale td.on{background:var(--red);color:#fff;font-weight:700}
+h2{font:700 20px/1.2 "Source Serif 4",Georgia,serif;margin:40px 0 4px;padding:10px 12px;border:1.5px solid var(--ink)}
+.task{margin:26px 0;position:relative}
+.q{display:flex;gap:12px;align-items:flex-end;border-bottom:1.5px solid var(--ink);padding-bottom:3px;margin-bottom:12px}
+.q b{flex:1;font-style:italic;font-weight:700}
+.pts{white-space:nowrap;font-weight:600}.pts i{font:700 26px/1 Caveat,cursive;color:var(--red);font-style:normal;margin-left:2px}
+input[type=text],select,textarea{font:inherit;font-size:17px;color:var(--pen);background:transparent;border:0;border-bottom:1.5px solid var(--mut);padding:4px 4px;min-height:40px}
+input[type=text]{width:9.5em}input.w{width:100%}
+textarea{width:100%;resize:vertical;min-height:48px;border:1px solid var(--line);border-radius:4px;padding:8px}
+select{border:1px solid var(--line);border-radius:4px;background:var(--paper);cursor:pointer}
+:is(input,select,textarea,button,label):focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.txt{line-height:2.6}
+.mk{font:700 22px/1 Caveat,cursive;color:var(--red);margin:0 6px;white-space:nowrap}
+.fix{font:700 21px/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+.bad{text-decoration:line-through;text-decoration-color:var(--red)}
+.grid td,.grid th{border:1px solid var(--ink);padding:6px 8px;text-align:left}
+.grid th{font-weight:600}
+.opt{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:2px 10px;border:1px solid var(--line);border-radius:20px;margin:3px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--pen)}
+.opt:has(input:checked){border-color:var(--pen);color:var(--pen);font-weight:600}
+.opt.right{outline:2.5px solid var(--red);outline-offset:1px}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.sent{font-style:italic;background:var(--soft);padding:10px 12px;border-radius:4px;margin:8px 0}
+.segs{display:flex;flex-wrap:wrap;gap:12px}
+.seg{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px dashed var(--line);border-radius:6px}
+.seg span{font-weight:600;font-style:italic}
+.box{border:2px solid var(--ink);padding:1px 4px}
+.why{display:none;margin-top:10px;padding:10px 12px;border-left:4px solid var(--red);background:var(--soft);font-size:15px}
+.checked .why{display:block}
+.model{display:block;font-size:15px;color:var(--red);margin-top:4px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px max(4vw,12px) calc(12px + env(safe-area-inset-bottom));background:light-dark(rgba(255,255,255,.94),rgba(15,22,38,.94));border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+button{font:600 16px/1 "Source Sans 3",sans-serif;min-height:46px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:14px;color:var(--mut);margin-top:30px}
+.res{font:700 24px/1.2 Caveat,cursive;color:var(--red)}
+@media(max-width:600px){body{font-size:16px}.row{grid-template-columns:1fr}.head th,.head td{font-size:13px;padding:6px 4px}.head td{font-size:24px}.scale td{font-size:12px;padding:4px 2px}input[type=text]{width:8em}}
+@media(prefers-reduced-motion:no-preference){.mk,.fix{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:scale(1.6)}}}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+<h1>Pisno ocenjevanje znanja – oblikoslovje, skladnja</h1>
+<p class="sub">Vadbeni test (izmišljeni primeri). Reši vse naloge, nato klikni <b>Preveri odgovore</b>.</p>
+<table class="head"><tr><th>Možno število točk</th><th>Doseženo število točk</th><th>Ocena</th></tr><tr><td id="hMax"></td><td id="hGot"></td><td id="hGrade"></td></tr></table>
+<table class="scale"><tr><td data-g="1">Nezadostno (1)<br>0–49 %</td><td data-g="2">Zadostno (2)<br>50–62 %</td><td data-g="3">Dobro (3)<br>63–75 %</td><td data-g="4">Prav dobro (4)<br>76–89 %</td><td data-g="5">Odlično (5)<br>90–100 %</td></tr></table>
+
+<h2>OBLIKOSLOVJE</h2>
+
+<section class="task">
+<div class="q"><b>1. Dopolnite besedilo, tako da besede v oklepaju vstavite v pravilni obliki.</b><span class="pts"></span></div>
+<p class="txt">Zdravniki opozarjajo, da s <input type="text" class="t" data-a="soljo" aria-label="sol"> (sol) v hrani pogosto pretiravamo, kar dolgoročno škoduje <input type="text" class="t" data-a="srcu" aria-label="srce"> (srce). Ob pomanjkanju <input type="text" class="t" data-a="spanca" aria-label="spanec"> (spanec) smo utrujeni in razdražljivi. Veliko <input type="text" class="t" data-a="ljudi" aria-label="človek"> (človek) čez dan popije premalo vode. Pri majhnih <input type="text" class="t" data-a="otrocih" aria-label="otrok"> (otrok) je gibanje še posebej pomembno. Za močne <input type="text" class="t" data-a="kosti" aria-label="kost"> (kost) potrebujemo kalcij in vitamin D, ki ga dobimo tudi s sprehodi v <input type="text" class="t" data-a="naravi" aria-label="narava"> (narava).</p>
+<div class="why">Pazi na sklon: <i>s čim?</i> → orodnik (soljo), <i>škoduje komu?</i> → dajalnik (srcu), <i>pomanjkanje česa?</i> → rodilnik (spanca), <i>veliko koga?</i> → rodilnik množine od <i>človek</i> je <i>ljudi</i>, <i>pri kom?</i> → mestnik množine (otrocih), <i>za kaj?</i> → tožilnik množine (kosti), <i>v čem?</i> → mestnik (naravi).</div>
+</section>
+
+<section class="task">
+<div class="q"><b>2. Samostalnikom določite spol in število.</b><span class="pts"></span></div>
+<table class="grid"><thead><tr><th>Samostalnik</th><th>Spol</th><th>Število</th></tr></thead><tbody id="spol"></tbody></table>
+<div class="why"><i>Pljuča</i> in <i>očala</i> sta srednjega spola v množini (ta pljuča, ta očala), <i>hlače</i> so ženskega spola v množini, <i>ljudje</i> so moškega spola v množini, <i>očesi</i> je dvojina od <i>oko</i> (srednji spol), <i>kost</i> je ženski spol ednine. Pomagaj si s kazalnim zaimkom: ta/te/ti, tisti/tista/tisto.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>3. Stopnjevanim pridevnikom pripišite osnovno obliko.</b><span class="pts"></span></div>
+<p class="txt">slajši <input type="text" class="t" data-a="sladek" aria-label="slajši"> &nbsp; globlji <input type="text" class="t" data-a="globok" aria-label="globlji"> &nbsp; najtežji <input type="text" class="t" data-a="težek" aria-label="najtežji"></p>
+<div class="why">Osnovna (prva) stopnja je oblika brez stopnjevanja v imenovalniku ednine moškega spola: sladek – slajši – najslajši, globok – globlji – najgloblji, težek – težji – najtežji.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>4. Rešite nalogo o glagolih.</b><span class="pts"></span></div>
+<p>Določite glagolu <b>SMO ODPLAČEVALI</b> glagolske lastnosti, tako da v vsakem okencu izberete pravilno rešitev.</p>
+<div id="glag"></div>
+<div class="why"><i>Smo</i> → mi → 1. oseba množine. <i>Smo odplačevali</i> je preteklik (pomožni glagol biti v sedanjiku + opisni deležnik na -l). <i>Odplačevati</i> izraža dejanje v poteku, zato je nedovršni glagol (dovršni par je <i>odplačati</i>).</div>
+</section>
+
+<section class="task">
+<div class="q"><b>5. Osebnim glagolskim oblikam pripišite nedoločnike.</b><span class="pts"></span></div>
+<div id="ned"></div>
+<div class="why">Nedoločnik je osnovna oblika glagola, ki se konča na <b>-ti</b> ali <b>-či</b>: grem → iti, pišem → pisati, kupujem → kupovati, rečem → reči, hočem → hoteti. Ne piši predmeta (npr. »auto«), ampak glagol!</div>
+</section>
+
+<section class="task">
+<div class="q"><b>6. V povedi smiselno vstavite glagol <u>obogateti</u> ali <u>obogatiti</u>.</b><span class="pts"></span></div>
+<p class="txt">Po zmagi na loteriji je sosed čez noč <input type="text" class="t" data-a="obogatel" aria-label="poved 1">. Potovanje po Aziji je <input type="text" class="t" data-a="obogatilo" aria-label="poved 2"> moje poznavanje drugih kultur. Mnogi iskalci zlata so upali, da bodo na Aljaski hitro <input type="text" class="t" data-a="obogateli" aria-label="poved 3">.</p>
+<div class="why"><b>Obogateti</b> = postati bogat (nima predmeta): sosed je obogatel, iskalci bodo obogateli. <b>Obogatiti</b> = narediti nekaj/nekoga bogatejšega (ima predmet): potovanje je obogatilo <i>kaj?</i> poznavanje. Pazi na spol: <i>potovanje</i> je srednjega spola → obogatil<b>o</b>.</div>
+</section>
+
+<h2>SKLADNJA</h2>
+
+<section class="task">
+<div class="q"><b>1. V izpisani povedi določite stavčne člene.</b><span class="pts"></span></div>
+<div class="segs" id="clen"></div>
+<div class="why">Povedek je glagol (<i>lovi</i>). Osebek: <i>kdo lovi?</i> → moj brat. Predmet: <i>koga/kaj lovi?</i> → ribe. <i>Kdaj?</i> → vsako poletje (PD časa). <i>Kje?</i> → v Piranu (PD kraja).</div>
+</section>
+
+<section class="task">
+<div class="q"><b>2. Iz spodnje povedi izpišite navedene stavčne člene.</b><span class="pts"></span></div>
+<p class="sent">Dobra knjiga me vedno pomiri.</p>
+<div class="row"><label for="s2a">Osebek:</label><input type="text" id="s2a" class="t w" data-a="knjiga|dobra knjiga"></div>
+<div class="row"><label for="s2b">Predmet:</label><input type="text" id="s2b" class="t w" data-a="me"></div>
+<div class="row"><label for="s2c">Povedek:</label><input type="text" id="s2c" class="t w" data-a="pomiri"></div>
+<div class="why">Povedek je samo glagol: <i>pomiri</i>. <i>Kdo/kaj pomiri?</i> → (dobra) knjiga = osebek. <i>Koga pomiri?</i> → me = predmet (osebni zaimek v tožilniku). Pridevnik <i>dobra</i> je prilastek k osebku.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>3. Kateri stavek v povedi je glavni? Katera odvisnika ga dopolnjujeta? Pod vsak stavek izberite pravilno rešitev.</b><span class="pts"></span></div>
+<div class="segs" id="stav"></div>
+<div class="why">Glavni stavek je tisti, ki lahko stoji samostojno: <i>je mama rekla</i>. <i>Zakaj je rekla?</i> → ker je bilo zunaj mrzlo = vzročni odvisnik. <i>Kaj je rekla?</i> → da moramo obleči bunde = predmetni odvisnik.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>4. Poimenujte označeni stavčni člen. Razširite ga v odvisni stavek in podredno zloženo poved zapišite na črto.</b><span class="pts"></span></div>
+<p class="sent"><span class="box">Zaradi močnega dežja</span> so organizatorji odpovedali tekmo.</p>
+<div class="row"><label for="s4a">4.1 Stavčni člen:</label><select id="s4a" class="s" data-a="pd vzroka"></select></div>
+<label for="s4b">4.2 Podredno zložena poved:</label>
+<textarea id="s4b" class="o" data-w="ker" data-model="Ker je močno deževalo, so organizatorji odpovedali tekmo."></textarea>
+<div class="why">Na označeni del se vprašamo <i>zakaj?</i> → prislovno določilo vzroka. V odvisni stavek ga razširimo z veznikom <b>ker</b> in glagolom: <i>Ker je močno deževalo, …</i> Pozor: »Prvo …, nato pa …« je priredje, ne podredje.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>5. Rešite nalogo o odvisnikih.</b><span class="pts"></span></div>
+<p>5.1 Dokončajte povedi z ustreznimi odvisnimi stavki, da bodo smiselno povezani z vprašanjem v oklepaju.</p>
+<label for="s5a">Oče je začel varčevati za nov avto, … <i>(Kdaj?)</i></label>
+<input type="text" id="s5a" class="o w" data-w="ko|odkar|potem ko|preden|kadar|medtem ko|takoj ko" data-start="1" data-model="ko je dobil novo službo.">
+<label for="s5b" style="display:block;margin-top:14px">Mama je odprla varčevalni račun, … <i>(Čemu? / S kakšnim namenom?)</i></label>
+<input type="text" id="s5b" class="o w" data-w="da|zato da" data-start="1" data-model="da bi lahko čez nekaj let kupila hišo.">
+<label for="s5c" style="display:block;margin-top:14px">Svetovalka v banki nam je razložila, … <i>(Kaj?)</i></label>
+<input type="text" id="s5c" class="o w" data-w="kako|kaj|da|ali|koliko|zakaj|kdaj|kje" data-start="1" data-model="kako delujejo obresti.">
+<p style="margin-top:22px">5.2 S katerimi odvisniki je bilo treba dopolniti povedi?</p>
+<div id="mc"></div>
+<div class="why">Časovni odvisnik odgovarja na <i>kdaj?</i> (ko, odkar, preden), namerni na <i>čemu? s kakšnim namenom?</i> (da bi), predmetni na vprašanja sklonov (<i>koga? kaj?</i> – razložila kaj?). Zato je pravilen odgovor C. Odprte odgovore program preveri po vezniku – primerjaj jih še z vzorčnim odgovorom.</div>
+</section>
+
+<section class="task">
+<div class="q"><b>6. Enostavčni povedi povežite v podredje z dopustnim odvisnikom in v protivno priredje.</b><span class="pts"></span></div>
+<p class="sent">Smučanje je drag šport. Vsako zimo smučišča obišče veliko ljudi.</p>
+<label for="s6a">Podredje z dopustnim odvisnikom:</label>
+<textarea id="s6a" class="o" data-w="čeprav|četudi|kljub temu da|kljub temu, da|dasiravno|tudi če" data-model="Čeprav je smučanje drag šport, vsako zimo smučišča obišče veliko ljudi."></textarea>
+<label for="s6b" style="display:block;margin-top:14px">Protivno priredje:</label>
+<textarea id="s6b" class="o" data-w="a|ampak|toda|vendar|pa|temveč" data-not="čeprav|četudi|zato|ker" data-model="Smučanje je drag šport, vendar vsako zimo smučišča obišče veliko ljudi."></textarea>
+<div class="why">Dopustni odvisnik izraža, da se nekaj zgodi <b>kljub</b> oviri: <i>čeprav, četudi, kljub temu da</i>. Protivno priredje povezuje nasprotji z vezniki <i>a, ampak, toda, vendar, pa</i>. Veznik <i>zato</i> izraža posledico (posledično priredje), zato tu ni pravilen.</div>
+</section>
+
+<p class="note">Odgovori se sproti shranjujejo v tem brskalniku. Naloge so prirejene po vzoru pisnega ocenjevanja; primeri so izmišljeni.</p>
+<p class="res" id="res" aria-live="polite"></p>
+</main>
+
+<div class="bar">
+<button class="main" id="chk">Preveri odgovore</button>
+<button id="rst">Počisti in začni znova</button>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const LET='a-zčšžćđ';
+const norm=s=>s.toLowerCase().replace(/[.,!?;:"„“»«]/g,' ').replace(/\s+/g,' ').trim();
+const hasWord=(txt,list)=>list.split('|').some(w=>new RegExp('(^|[^'+LET+'])'+w.replace(/ /g,'\\s+').replace(/,/g,',?')+'(?=$|[^'+LET+'])').test(txt));
+const startsWith=(txt,list)=>list.split('|').some(w=>new RegExp('^'+w.replace(/ /g,'\\s+')+'(?=$|[^'+LET+'])').test(txt));
+
+// O2 spol in število
+const SP=[['pljuča','s','množina'],['hlače','ž','množina'],['ljudje','m','množina'],['očesi','s','dvojina'],['kost','ž','ednina']];
+const sel=(opts,a,lab)=>`<select class="s" data-a="${a}" aria-label="${lab}"><option value="">–</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+$('#spol').innerHTML=SP.map(([n,g,s])=>`<tr><td>${n}</td><td>${sel(['m','ž','s'],g,n+' spol')}</td><td>${sel(['ednina','dvojina','množina'],s,n+' število')}</td></tr>`).join('');
+
+// O4 glagolske lastnosti
+const radio=(name,opts,a)=>`<fieldset class="r" data-a="${a}" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600;padding:0">${name}</legend>${opts.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o}">${o}</label>`).join('')}</fieldset>`;
+$('#glag').innerHTML=radio('Oseba',['1. oseba','2. oseba','3. oseba'],'1. oseba')+radio('Število',['ednina','dvojina','množina'],'množina')+radio('Glag. čas',['sedanjik','preteklik','prihodnjik'],'preteklik')+radio('Glag. vid',['dovršni glagol','nedovršni glagol'],'nedovršni glagol');
+
+// O5 nedoločniki
+const NED=[['grem','iti'],['pišem','pisati'],['kupujem','kupovati'],['rečem','reči'],['hočem','hoteti']];
+$('#ned').innerHTML=NED.map(([o,n])=>`<div class="row"><label for="n_${n}">${o}</label><input type="text" id="n_${n}" class="t" data-a="${n}"></div>`).join('');
+
+// S1 stavčni členi
+const CL=['osebek','povedek','predmet','prilastek','pd časa','pd kraja','pd načina','pd vzroka','pd namena'];
+const CLN={'pd časa':'prislovno določilo časa','pd kraja':'prislovno določilo kraja','pd načina':'prislovno določilo načina','pd vzroka':'prislovno določilo vzroka','pd namena':'prislovno določilo namena'};
+const clSel=(a,lab)=>`<select class="s" data-a="${a}" aria-label="${lab}"><option value="">– izberi –</option>${CL.map(c=>`<option value="${c}">${CLN[c]||c}</option>`).join('')}</select>`;
+const S1=[['Moj brat','osebek'],['vsako poletje','pd časa'],['v Piranu','pd kraja'],['lovi','povedek'],['ribe','predmet']];
+$('#clen').innerHTML=S1.map(([w,a])=>`<div class="seg"><span>${w}</span>${clSel(a,w)}</div>`).join('');
+$('#s4a').outerHTML=clSel('pd vzroka','4.1 stavčni člen').replace('<select','<select id="s4a"');
+
+// S3 glavni stavek in odvisniki
+const ST=['glavni stavek','časovni odvisnik','vzročni odvisnik','namerni odvisnik','predmetni odvisnik','osebkov odvisnik','prilastkov odvisnik','krajevni odvisnik','načinovni odvisnik','dopustni odvisnik','pogojni odvisnik'];
+const S3=[['Ker je bilo zunaj mrzlo,','vzročni odvisnik'],['je mama rekla,','glavni stavek'],['da moramo obleči bunde.','predmetni odvisnik']];
+$('#stav').innerHTML=S3.map(([w,a])=>`<div class="seg"><span>${w}</span>${sel(ST,a,w)}</div>`).join('');
+
+// S5.2 izbirni odgovori
+const MC=[['A','S časovnim, vzročnim in prilastkovim.'],['B','S predmetnim, namernim in prilastkovim.'],['C','S časovnim, namernim in predmetnim.'],['D','S časovnim, vzročnim in predmetnim.']];
+$('#mc').innerHTML=`<fieldset class="r" data-a="C" style="border:0;padding:0;margin:0">`+MC.map(([l,t])=>`<label class="opt" style="display:flex;border-radius:8px"><input type="radio" name="mc" value="${l}"><b>${l}</b> ${t}</label>`).join('')+`</fieldset>`;
+
+// shranjevanje
+const fields=()=>$$('input[type=text],textarea,select,input[type=radio]');
+fields().forEach((f,i)=>{if(!f.id&&f.type!=='radio')f.id='f'+i});
+const KEY='vaja-oblikoslovje-skladnja-v1';
+const save=()=>{try{const d={};fields().forEach(f=>{if(f.type==='radio'){if(f.checked)d['r:'+f.name]=f.value}else d[f.id]=f.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');fields().forEach(f=>{if(f.type==='radio'){if(d['r:'+f.name]===f.value)f.checked=true}else if(d[f.id]!=null)f.value=d[f.id]})}catch(e){}
+document.addEventListener('input',save);document.addEventListener('change',save);
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clear=()=>{$$('.mk,.fix,.model').forEach(e=>e.remove());$$('.bad').forEach(e=>e.classList.remove('bad'));$$('.right').forEach(e=>e.classList.remove('right'));$$('.task').forEach(t=>t.classList.remove('checked'));$$('.pts i').forEach(e=>e.remove())};
+const mark=(el,ok,fix)=>{el.insertAdjacentHTML('afterend',ok?'<span class="mk">✓</span>':`<span class="mk">✗</span>${fix?`<span class="fix">→ ${esc(fix)}</span>`:''}`);if(!ok)el.classList.add('bad')};
+
+function check(){
+ clear();let got=0,max=0;
+ $$('.task').forEach(t=>{
+  let g=0,m=0;
+  $$('.t',t).forEach(el=>{m++;const ok=el.dataset.a.split('|').map(norm).includes(norm(el.value));if(ok)g++;mark(el,ok,ok?'':el.dataset.a.split('|').pop())});
+  $$('select.s',t).forEach(el=>{m++;const ok=el.value===el.dataset.a;if(ok)g++;const o=[...el.options].find(o=>o.value===el.dataset.a);mark(el,ok,o?o.textContent:'')});
+  $$('fieldset.r',t).forEach(fs=>{m++;const c=$('input:checked',fs);const ok=!!c&&c.value===fs.dataset.a;if(ok)g++;$$('input',fs).forEach(i=>{if(i.value===fs.dataset.a)i.closest('label').classList.add('right')});fs.insertAdjacentHTML('beforeend',`<span class="mk">${ok?'✓':'✗'}</span>`)});
+  $$('.o',t).forEach(el=>{m++;const v=el.value.toLowerCase().trim();let ok=v.split(/\s+/).length>=3&&(el.dataset.start?startsWith(v,el.dataset.w):hasWord(v,el.dataset.w));if(ok&&el.dataset.not&&hasWord(v,el.dataset.not))ok=false;if(ok)g++;el.insertAdjacentHTML('afterend',`<span class="mk">${ok?'✓':'✗'}</span><span class="model">Vzorčni odgovor: ${esc(el.dataset.model)}</span>`)});
+  $('.pts',t).textContent=m+'/';$('.pts',t).insertAdjacentHTML('beforeend',`<i>${g}</i>`);
+  t.classList.add('checked');got+=g;max+=m;
+ });
+ const p=Math.round(got/max*100),gr=p>=90?5:p>=76?4:p>=63?3:p>=50?2:1;
+ const nm={1:'nzd',2:'zd',3:'db',4:'pd',5:'odl'}[gr];
+ $('#hMax').textContent=max;$('#hGot').textContent=got;$('#hGrade').textContent=`${p} % ⇒ ${nm} (${gr})`;
+ $$('.scale td').forEach(td=>td.classList.toggle('on',+td.dataset.g===gr));
+ $('#res').textContent=`Rezultat: ${got} od ${max} točk (${p} %) – ocena ${gr}. Pod vsako nalogo je razlaga.`;
+ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+const total=()=>$$('.t,select.s,fieldset.r,.o').length;
+$('#hMax').textContent=total();
+$$('.task').forEach(t=>{$('.pts',t).textContent=$$('.t,select.s,fieldset.r,.o',t).length+'/'});
+$('#chk').addEventListener('click',check);
+$('#rst').addEventListener('click',()=>{clear();fields().forEach(f=>f.type==='radio'?f.checked=false:f.value='');try{localStorage.removeItem(KEY)}catch(e){}$('#hGot').textContent='';$('#hGrade').textContent='';$('#res').textContent='';$$('.scale td').forEach(td=>td.classList.remove('on'));$$('.task').forEach(t=>{$('.pts',t).textContent=$$('.t,select.s,fieldset.r,.o',t).length+'/'});window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>
